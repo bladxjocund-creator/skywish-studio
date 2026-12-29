@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15151b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>焰语 · 烟花贺卡工作室</title>
+<link rel="icon" href="@ICON@">
+<style>@CSS@</style></head><body>
+<header>
+ <div class="brand"><img src="@ICON@" alt=""><b>焰语</b><em>SKYWISH</em><span>烟花贺卡工作室</span></div>
+ <nav>
+  <button id="open"><i data-i="folder"></i>打开<span>工程</span></button>
+  <button id="save"><i data-i="save"></i>保存<span>工程</span></button>
+  <button class="primary" id="export"><i data-i="down"></i>导出<span>作品</span></button>
+ </nav>
+</header>
+<main>
+ <aside class="left">
+  <h2><i data-i="grid"></i>选择模板</h2>
+  <div id="themes" class="stack"></div>
+  <hr>
+  <h2><i data-i="image"></i>夜景背景</h2>
+  <div id="scenes">
+   <button data-scene="city"><span></span>江畔</button>
+   <button data-scene="snow"><span></span>雪夜</button>
+  </div>
+  <button id="import"><i data-i="plus"></i><span>使用自己的照片</span></button>
+  <small class="foot"><i data-i="shield"></i>照片仅在本机处理</small>
+ </aside>
+ <section class="stage">
+  <div class="stageHead"><span><b></b>实时预览</span><small>9 : 16</small></div>
+  <div class="card" id="card"><canvas id="canvas" width="648" height="1152" aria-label="贺卡预览，点按放烟花"></canvas><button id="small" title="退出全屏" aria-label="退出全屏"><i data-i="exit"></i></button></div>
+  <div id="transport">
+    <button class="round" id="play" title="播放或暂停" aria-label="播放或暂停"></button>
+    <button id="replay" title="重播"><i data-i="replay"></i>重播</button>
+    <input id="seek" type="range" aria-label="预览进度" min="0" max="9.99" value="5.2" step=".01">
+    <output id="clock">05 / 10s</output>
+    <button id="expand" title="全屏预览" aria-label="全屏预览"><i data-i="expand"></i></button>
+  </div>
+  <div class="hint"><i data-i="tap"></i>点击夜空，多放一朵烟花</div>
+ </section>
+ <aside class="right">
+  <h2><i data-i="pen"></i>写下祝福</h2>
+  <div id="fields">
+   <label>名字或标题<span class="field"><input autocomplete="off" id="title" placeholder="想送给谁？"><small></small></span></label>
+   <label>祝福语<span class="field"><input autocomplete="off" id="wish" placeholder="写一句想说的话"><small></small></span></label>
+   <label>署名<span class="field"><input autocomplete="off" id="signature" placeholder="可以留空"><small></small></span></label>
+  </div>
+  <hr>
+  <h2><i data-i="spark"></i>烟花效果</h2>
+  <div class="sub">形状</div>
+  <div id="shapes" class="row"></div>
+  <div class="sub">配色</div>
+  <div id="colors" class="row"></div>
+  <div class="toggle"><span><i data-i="timer"></i>开场倒数 <small>3 秒</small></span><button id="countdown" aria-label="开场倒数" role="switch" aria-checked="true"></button></div>
+ </aside>
+</main>
+<input hidden id="local" type="file" accept=".skywish,application/json">
+<input hidden id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+<dialog id="dialog">
+ <div class="dTop"><h2>导出作品</h2><button id="close" aria-label="关闭"><i data-i="close"></i></button></div>
+ <section id="formats">
+  <button id="movie"><i data-i="film"></i><span>竖屏视频<small>10 秒无声 · 优先 MP4，兼容 WebM</small></span><i data-i="down"></i></button>
+  <button id="share"><i data-i="mail"></i><span>互动贺卡<small>独立 HTML · 用浏览器打开，点按放烟花</small></span><i data-i="down"></i></button>
+  <button id="png"><i data-i="image"></i><span>高清海报<small>PNG · 1080 × 1920 · 自动选取绽放画面</small></span><i data-i="down"></i></button>
+  <p>视频按设定播放，不录制临时点击。使用个人照片时，请确认可以分享该背景。</p>
+ </section>
+ <section id="progress" hidden><h3>正在生成视频</h3><progress value="0" max="1"></progress><p>请保持页面在前台</p><button id="cancel">取消生成</button></section>
+ <p role="alert" id="error"></p>
+</dialog>
+<div id="toast" role="status"></div>
+<script id="sky">@SKY@</script>
+<script id="scene">@SCENE@</script>
+<script>@MOVIE@</script>
+<script>const assets=@ASSETS@;</script>
+<script>@EDITOR@</script>
+</body></html>
